@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smile 🙂</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    button {
+      padding: 16px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+<button id="startBtn">Tap to open camera</button>
+<video id="video" autoplay playsinline></video>
+
+<script>
+  const btn = document.getElementById("startBtn");
+  const video = document.getElementById("video");
+
+  btn.onclick = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" },
+        audio: false
+      });
+      video.srcObject = stream;
+      video.style.display = "block";
+      btn.style.display = "none";
+    } catch (e) {
+      alert("Camera permission denied.");
+    }
+  };
+</script>
+
+</body>
+</html>
